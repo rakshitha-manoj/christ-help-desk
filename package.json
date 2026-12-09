@@ -1,0 +1,20 @@
+{
+  "name": "christ-help-desk",
+  "version": "1.0.0",
+  "description": "CHRIST University Student Help Desk: a demo app comparing an LLM-only chatbot, a RAG-only chatbot and an LLM+RAG chatbot over the Student Handbook.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "ingest": "node scripts/ingest.js",
+    "test": "node --test test/",
+    "mock": "node scripts/mock-llm.js"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Help Desk | CHRIST (Deemed to be University)</title>
+  <meta name="description" content="Demo: the same student questions answered by an LLM alone, by retrieval alone, and by an LLM grounded in the Student Handbook.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231F3F9E'/%3E%3Cpath d='M16 5l2.9 6.6 7.1.7-5.4 4.8 1.6 7L16 20.4 9.8 24.1l1.6-7L6 12.3l7.1-.7z' fill='%23E3A21A'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28">
+          <rect width="32" height="32" rx="7" fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+          <path d="M16 5.5l2.6 6.1 6.6.7-5 4.4 1.5 6.5L16 19.8l-5.7 3.4 1.5-6.5-5-4.4 6.6-.7z" fill="#E3A21A"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">CHRIST</span>
+        <span class="brand-sub">(Deemed to be University)</span>
+      </div>
+    </div>
+    <div class="app-title-wrap">
+      <h1 class="app-title">Student Help Desk</h1>
+      <span class="app-badge">Handbook 2026–27</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" id="status-pill" class="status-pill" aria-haspopup="dialog">
+        <span class="dot" aria-hidden="true"></span><span id="status-text">Checking…</span>
+      </button>
+      <button type="button" id="open-settings" class="icon-btn" aria-label="Model settings" title="Model settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Chatbot type">
+    <button role="tab" id="tab-llm" aria-controls="panel-llm" data-tab="llm" class="tab tab-llm">
+      <span class="tab-dot" aria-hidden="true"></span><span class="tab-label">LLM only</span><span class="tab-sub">Model memory</span>
+    </button>
+    <button role="tab" id="tab-rag" aria-controls="panel-rag" data-tab="rag" class="tab tab-rag">
+      <span class="tab-dot" aria-hidden="true"></span><span class="tab-label">RAG only</span><span class="tab-sub">Handbook search</span>
+    </button>
+    <button role="tab" id="tab-llm_rag" aria-controls="panel-llm_rag" data-tab="llm_rag" class="tab tab-llm_rag">
+      <span class="tab-dot" aria-hidden="true"></span><span class="tab-label">LLM + RAG</span><span class="tab-sub">Search + citations</span>
+    </button>
+    <span class="tab-divider" aria-hidden="true"></span>
+    <button role="tab" id="tab-compare" aria-controls="panel-compare" data-tab="compare" class="tab tab-compare">
+      <span class="tab-dot tab-dot-multi" aria-hidden="true"></span><span class="tab-label">Compare</span><span class="tab-sub">All three side by side</span>
+    </button>
+  </nav>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main id="main">
+    <section id="panel-llm" role="tabpanel" aria-labelledby="tab-llm" hidden></section>
+    <section id="panel-rag" role="tabpanel" aria-labelledby="tab-rag" hidden></section>
+    <section id="panel-llm_rag" role="tabpanel" aria-labelledby="tab-llm_rag" hidden></section>
+    <section id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-text">Answers draw on the printed Christite Handbook 2026-27, which is an abridged edition. The handbook says the full digital version on the university website is the one to rely on for detail and current rules.</p>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <form method="dialog" id="settings-form" class="settings-form">
+      <div class="dialog-head">
+        <div>
+          <h2 id="settings-title">Language model</h2>
+          <p class="muted small">Used by LLM only and LLM + RAG. RAG only never calls a model.</p>
+        </div>
+        <button type="button" id="set-close-x" class="dialog-close" aria-label="Close settings">&times;</button>
+      </div>
+
+      <p id="set-locked" class="set-locked" hidden>Settings are locked by the server administrator (<code>DISABLE_SETTINGS=true</code>).</p>
+
+      <label for="set-provider">Provider</label>
+      <select id="set-provider"></select>
+      <p id="set-note" class="muted small field-note"></p>
+
+      <label for="set-key">API key</label>
+      <div class="key-wrap">
+        <input id="set-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key">
+        <button type="button" id="set-key-toggle" class="btn-inline" aria-label="Show API key" aria-pressed="false">Show</button>
+      </div>
+      <p class="muted small field-note"><span id="set-key-hint"></span> <a id="set-key-link" href="#" target="_blank" rel="noopener">Get a key</a></p>
+
+      <label for="set-model">Model</label>
+      <input id="set-model" type="text" autocomplete="off" spellcheck="false">
+
+      <details class="adv">
+        <summary>Advanced</summary>
+        <label for="set-url">Base URL</label>
+        <input id="set-url" type="text" autocomplete="off" spellcheck="false">
+      </details>
+
+      <p class="muted small privacy-note">Keys are kept in the server's memory only and are never written to disk or sent to the browser. To keep one across restarts, put it in <code>.env</code>.</p>
+      <p id="set-result" class="set-result" role="status" aria-live="polite"></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="set-test" class="btn">Test connection</button>
+        <span class="spacer"></span>
+        <button type="button" id="set-cancel" class="btn btn-ghost">Close</button>
+        <button type="button" id="set-save" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
